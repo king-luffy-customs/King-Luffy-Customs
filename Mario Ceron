@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Custom Hand-Painted Shoes | Your Brand</title>
+  <meta name="description" content="Custom hand-painted shoes made to order. One-of-one wearable art." />
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#11131a;
+      --text:#f5f7ff;
+      --muted:#b7bdd6;
+      --accent:#7c5cff;
+      --accent2:#31d0aa;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 16px 40px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1100px;
+      --pad: 22px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background: radial-gradient(1000px 500px at 20% 10%, rgba(124,92,255,.25), transparent 60%),
+                  radial-gradient(1000px 500px at 90% 25%, rgba(49,208,170,.18), transparent 60%),
+                  var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 var(--pad)}
+    .nav{
+      position:sticky; top:0;
+      backdrop-filter: blur(10px);
+      background: rgba(11,12,16,.65);
+      border-bottom:1px solid var(--line);
+      z-index:10;
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:700;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 24px rgba(124,92,255,.25);
+    }
+    .links{display:flex; gap:16px; flex-wrap:wrap; justify-content:flex-end}
+    .links a{color:var(--muted); font-size:14px}
+    .links a:hover{color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 16px; border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#0b0c10;
+      font-weight:800;
+      border:0;
+      box-shadow: var(--shadow);
+      cursor:pointer;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn:active{transform: translateY(0px)}
+    .ghost{
+      background: transparent;
+      border:1px solid var(--line);
+      color:var(--text);
+      box-shadow:none;
+      font-weight:700;
+    }
+
+    header.hero{
+      padding:56px 0 26px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .hero-card{
+      background: rgba(17,19,26,.72);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:26px;
+      box-shadow: var(--shadow);
+    }
+    h1{
+      font-size: clamp(34px, 5vw, 52px);
+      line-height:1.05;
+      margin:0 0 12px;
+    }
+    .sub{
+      color:var(--muted);
+      font-size: 16px;
+      margin:0 0 18px;
+      max-width: 60ch;
+    }
+    .pill-row{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin: 16px 0 0;
+    }
+    .pill{
+      font-size:13px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+    }
+
+    .hero-media{
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), transparent 55%),
+        url("your-hero-photo.jpg") center/cover no-repeat;
+      min-height: 320px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .badge{
+      position:absolute;
+      left:16px; bottom:16px;
+      background: rgba(11,12,16,.75);
+      border:1px solid var(--line);
+      border-radius: 999px;
+      padding:10px 12px;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    section{
+      padding: 26px 0;
+    }
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:14px; margin-bottom:14px;
+    }
+    h2{margin:0; font-size:24px}
+    .hint{color:var(--muted); font-size:14px; margin:0}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+    .card{
+      grid-column: span 12;
+      background: rgba(17,19,26,.72);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    .ph{
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), transparent 55%),
+        url("your-gallery-photo.jpg") center/cover no-repeat;
+      overflow:hidden;
+    }
+    .ph small{
+      display:block;
+      padding:10px 12px;
+      background: rgba(11,12,16,.65);
+      border-top:1px solid var(--line);
+      color: var(--muted);
+      margin-top:auto;
+    }
+    .ph-wrap{
+      display:flex; flex-direction:column;
+      height:100%;
+      justify-content:flex-end;
+    }
+
+    /* How it works */
+    .steps{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:12px;
+    }
+    .step{
+      padding:16px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    .num{
+      width:34px;height:34px;border-radius:12px;
+      display:inline-flex;align-items:center;justify-content:center;
+      background: linear-gradient(135deg, rgba(124,92,255,.35), rgba(49,208,170,.25));
+      border:1px solid var(--line);
+      margin-bottom:8px;
+      font-weight:800;
+    }
+    .step p{margin:6px 0 0; color:var(--muted); font-size:14px}
+
+    /* Pricing */
+    .price-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    .price{
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding:16px;
+    }
+    .price strong{font-size:18px}
+    .price ul{margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:14px}
+    .price .tag{
+      display:inline-flex; margin-top:10px;
+      font-size:12px; color:#0b0c10;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      padding:6px 10px; border-radius:999px; font-weight:800;
+    }
+
+    /* Reviews */
+    .reviews{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    blockquote{
+      margin:0;
+      padding:16px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      font-size:14px;
+    }
+    blockquote b{color:var(--text)}
+    blockquote footer{margin-top:10px; color:var(--muted); font-size:13px}
+
+    /* Contact */
+    form{
+      display:grid; gap:10px;
+    }
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      outline:none;
+    }
+    textarea{min-height:110px; resize:vertical}
+    label{font-size:13px; color:var(--muted)}
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .fine{
+      color:var(--muted);
+      font-size:13px;
+      margin:8px 0 0;
+    }
+
+    footer{
+      padding: 26px 0 40px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      margin-top: 16px;
+    }
+
+    @media (max-width: 860px){
+      .hero-grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns: repeat(2, 1fr)}
+      .steps{grid-template-columns: repeat(2, 1fr)}
+      .price-grid{grid-template-columns:1fr}
+      .reviews{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+      .links{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>Your Brand</div>
+      </div>
+      <div class="links">
+        <a href="#gallery">Gallery</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Order</a>
+      </div>
+      <a class="btn" href="#contact">Order a Custom Pair</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-card">
+        <h1>Custom hand-painted shoes — made just for you.</h1>
+        <p class="sub">
+          One-of-one wearable art. Pick your shoe, pick your idea, and I’ll paint it by hand with durable,
+          sealed finishes made for real life.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn" href="#contact">Request a Quote</a>
+          <a class="btn ghost" href="#gallery">See the Gallery</a>
+        </div>
+
+        <div class="pill-row">
+          <div class="pill">Hand painted</div>
+          <div class="pill">Made to order</div>
+          <div class="pill">Worldwide shipping</div>
+          <div class="pill">Sealed for durability</div>
+        </div>
+      </div>
+
+      <div class="hero-media" role="img" aria-label="Photo of custom painted shoes">
+        <div class="badge">📸 Replace <b>your-hero-photo.jpg</b> with your best photo</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="gallery">
+      <div class="section-title">
+        <h2>Gallery</h2>
+        <p class="hint">Swap these placeholders with your real photos.</p>
+      </div>
+      <div class="card">
+        <div class="gallery">
+          <div class="ph"><div class="ph-wrap"><small>Design name / theme</small></div></div>
+          <div class="ph"><div class="ph-wrap"><small>Design name / theme</small></div></div>
+          <div class="ph"><div class="ph-wrap"><small>Design name / theme</small></div></div>
+          <div class="ph"><div class="ph-wrap"><small>Design name / theme</small></div></div>
+          <div class="ph"><div class="ph-wrap"><small>Design name / theme</small></div></div>
+          <div class="ph"><div class="ph-wrap"><small>Design name / theme</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="section-title">
+        <h2>How it works</h2>
+        <p class="hint">Clear steps = more orders.</p>
+      </div>
+      <div class="card">
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div><b>Tell me your idea</b></div>
+            <p>Send references, themes, colors, characters, or vibes.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div><b>Pick shoe + size</b></div>
+            <p>You provide the shoes or I can source them (added cost).</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div><b>Approve + deposit</b></div>
+            <p>I confirm price + timeline, you approve the plan.</p>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <div><b>Paint + ship</b></div>
+            <p>Sealed finish, progress updates, tracking when shipped.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-title">
+        <h2>Pricing</h2>
+        <p class="hint">Put a “starting at” price to set expectations.</p>
+      </div>
+      <div class="card">
+        <div class="price-grid">
+          <div class="price">
+            <strong>Simple</strong>
+            <div class="sub" style="margin:6px 0 0;">Starting at <b>$___</b></div>
+            <ul>
+              <li>1–2 colors</li>
+              <li>Low detail / minimal graphics</li>
+              <li>Sealed finish</li>
+            </ul>
+            <div class="tag">Most affordable</div>
+          </div>
+          <div class="price">
+            <strong>Detailed</strong>
+            <div class="sub" style="margin:6px 0 0;">Starting at <b>$___</b></div>
+            <ul>
+              <li>More colors + shading</li>
+              <li>Custom graphics / patterns</li>
+              <li>Sealed finish</li>
+            </ul>
+            <div class="tag">Most popular</div>
+          </div>
+          <div class="price">
+            <strong>Portrait / Full Art</strong>
+            <div class="sub" style="margin:6px 0 0;">Starting at <b>$___</b></div>
+            <ul>
+              <li>High detail</li>
+              <li>Full shoe coverage</li>
+              <li>Extra sealing + care card</li>
+            </ul>
+            <div class="tag">Premium</div>
+          </div>
+        </div>
+        <p class="fine">Note: final price depends on shoe type, detail level, and deadlines (rush orders cost extra).</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Reviews</h2>
+        <p class="hint">Even 3 reviews boosts trust.</p>
+      </div>
+      <div class="card">
+        <div class="reviews">
+          <blockquote>
+            “The details are insane — looks even better in person.”
+            <footer>— <b>Customer Name</b></footer>
+          </blockquote>
+          <blockquote>
+            “Fast communication and the finish is super clean.”
+            <footer>— <b>Customer Name</b></footer>
+          </blockquote>
+          <blockquote>
+            “Got so many compliments. Worth every penny.”
+            <footer>— <b>Customer Name</b></footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-title">
+        <h2>FAQ</h2>
+        <p class="hint">Answer objections before they ask.</p>
+      </div>
+      <div class="card">
+        <p><b>How long does it take?</b><br><span class="sub">Typical turnaround: ___–___ days after deposit and shoe drop-off/arrival.</span></p>
+        <p><b>Do you ship?</b><br><span class="sub">Yes — shipping cost depends on location and shoe box size.</span></p>
+        <p><b>Are they waterproof?</b><br><span class="sub">They’re sealed for durability, but avoid soaking. I include care instructions.</span></p>
+        <p><b>What’s your refund policy?</b><br><span class="sub">Deposits are non-refundable once painting begins. If I haven’t started, we can cancel.</span></p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title">
+        <h2>Request a quote</h2>
+        <p class="hint">This form can send to your email using a free form service (below).</p>
+      </div>
+
+      <div class="card">
+        <!-- OPTION A: simple "mailto" (works without setup, but opens email app) -->
+        <form action="mailto:youremail@example.com" method="post" enctype="text/plain">
+          <div class="two">
+            <div>
+              <label>Your name</label>
+              <input name="name" placeholder="Jane Doe" required />
+            </div>
+            <div>
+              <label>Email or Instagram</label>
+              <input name="contact" placeholder="@yourhandle or email" required />
+            </div>
+          </div>
+
+          <div class="two">
+            <div>
+              <label>Shoe size</label>
+              <input name="size" placeholder="US 9" />
+            </div>
+            <div>
+              <label>Shoe model</label>
+              <input name="model" placeholder="Air Force 1 / Vans / Converse..." />
+            </div>
+          </div>
+
+          <div>
+            <label>Design idea + references</label>
+            <textarea name="idea" placeholder="Describe the design, colors, theme, characters, and link any reference images."></textarea>
+          </div>
+
+          <div class="two">
+            <div>
+              <label>Budget range</label>
+              <select name="budget">
+                <option value="">Select</option>
+                <option>$100–$200</option>
+                <option>$200–$350</option>
+                <option>$350–$600</option>
+                <option>$600+</option>
+              </select>
+            </div>
+            <div>
+              <label>Needed by (optional)</label>
+              <input name="deadline" placeholder="MM/DD/YYYY" />
+            </div>
+          </div>
+
+          <button class="btn" type="submit">Send Request</button>
+          <p class="fine">
+            Tip: Replace the form with a free form tool (Formspree / Google Forms) so it works on every phone without opening an email app.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap" style="padding:0">
+        <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+          <div>© <span id="year"></span> Your Brand. All rights reserved.</div>
+          <div style="display:flex; gap:12px;">
+            <a href="#" class="pill">Instagram</a>
+            <a href="#" class="pill">TikTok</a>
+            <a href="#" class="pill">Email</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
